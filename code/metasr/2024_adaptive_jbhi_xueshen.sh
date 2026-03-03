@@ -1,0 +1,5 @@
+python main.py --model metarcan --save metarcan_skin_single2_cross1 --epochs 200 --data_train SkinCross1Train --data_test SkinCross1Test --scale '1' --scale2 '2' --batch_size 16 --n_threads 1 --n_GPUs 1 --n_colors 3 --loss '1*L1' --data_range '1-1023/1-256' --patch_size 32
+
+python main.py --model metarcan --save metarcan_skin_single3_cross1 --epochs 200 --data_train SkinCross1Train --data_test SkinCross1Test --scale '1' --scale2 '3' --batch_size 16 --n_threads 1 --n_GPUs 1 --n_colors 3 --loss '1*L1' --data_range '1-1023/1-256' --patch_size 32
+
+python main.py --model metarcan --save metarcan_skin_single4_cross1 --epochs 200 --data_train SkinCross1Train --data_test SkinCross1Test --scale '1' --scale2 '4' --batch_size 16 --n_threads 1 --n_GPUs 1 --n_colors 3 --loss '1*L1' --data_range '1-1023/1-256' --patch_size 32

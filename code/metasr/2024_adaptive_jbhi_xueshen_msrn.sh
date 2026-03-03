@@ -1,0 +1,5 @@
+python main.py --model metamsrn --save metamsrn_cross1_skin --epochs 300 --data_train SkinCross1Train --data_test SkinCross1Test --scale '1' --scale2 '2+3+4' --batch_size 16 --n_threads 1 --n_GPUs 1 --n_colors 3 --loss '1*L1' --data_range '1-1023/1-256' --patch_size 32
+
+python main.py --model metamsrn --save metamsrn_cross1_brain --epochs 300 --data_train BrainCross1Train --data_test BrainCross1Test --scale '1' --scale2 '2+3+4' --batch_size 16 --n_threads 1 --n_GPUs 1 --n_colors 3 --loss '1*L1' --data_range '1-1023/1-256' --patch_size 32
+
+python main.py --model metamsrn --save metamsrn_cross1_BU --epochs 300 --data_train BUSICross1Train --data_test BUSICross1Test --scale '1' --scale2 '2+3+4' --batch_size 16 --n_threads 1 --n_GPUs 1 --n_colors 3 --loss '1*L1' --data_range '1-1023/1-256' --patch_size 32

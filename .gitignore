@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Weights and checkpoints (download separately)
+*.pth
+*.pt
+!samples/**/*.jpg
+!samples/**/*.png
+
+# Data (use your own or download from links in README)
+data/
+datasets/
+experiment/
+runs/
+wandb/
+
+# IDE and OS
+.idea/
+.vscode/
+.DS_Store
+*.log
+
+# Large media
+*.mp4
+*.zip
