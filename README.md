@@ -15,11 +15,11 @@ github/
 ├── README.md                 # This file
 ├── .gitignore
 ├── code/                     # Main pipeline code
-│   ├── Step1-downsample images and masks OCT.ipynb   # Generate LR images and labels
-│   ├── Step2 - trainyolov8.ipynb                     # Train YOLOv8 detector
-│   ├── Step3 - crop the images and mask based on label.ipynb  # Crop by detection/GT
-│   ├── Step4.5-pad to square.ipynb                 # Optional: pad crops to square
-│   ├── Step5-Superresolution.ipynb                 # Super-resolution (training/logging)
+│   ├── Step1-downsample images and masks OCT.py    # Generate LR images and labels
+│   ├── Step2 - trainyolov8.py                       # Train YOLOv8 detector
+│   ├── Step3 - crop the images and mask based on label.py  # Crop by detection/GT
+│   ├── Step4.5-pad to square.py                    # Optional: pad crops to square
+│   ├── Step5-Superresolution.py                    # Super-resolution (training/logging)
 │   ├── Step6-segmentation/                         # Segmentation (U-Net, etc.)
 │   │   ├── train.py
 │   │   ├── evaluate.py
@@ -31,10 +31,10 @@ github/
 │   │   ├── data/
 │   │   ├── loss/
 │   │   └── ...
-│   ├── utils - split folders for different adap zoom in factor.ipynb  # Prepare scale factors
-│   ├── utils - eval UNet and put small region detection to full img.ipynb
+│   ├── utils - split folders for different adap zoom in factor.py  # Prepare scale factors
+│   ├── utils - eval UNet and put small region detection to full img.py
 │   ├── engine.py, coco_eval.py, coco_utils.py, eval_seg_metrics.py, utils.py, transforms.py
-│   └── ... (other notebooks and helpers)
+│   └── ... (other .py scripts and helpers)
 ├── SSD/                       # Optional SSD-based detection code
 └── samples/                   # A few sample images and YOLO labels for reference
     ├── images/
@@ -55,19 +55,20 @@ Recommended: use separate conda envs for YOLOv8 (`yolo8`) and for the rest (`ada
 ## Pipeline Steps (Summary)
 
 1. **Step 1 – Downsample**  
-   Use the Step1 notebook to generate low-resolution images and corresponding labels/masks for experiments.
+   Run `Step1-downsample images and masks OCT.py` to generate low-resolution images and corresponding labels/masks for experiments.
 
 2. **Step 2 – Train YOLOv8**  
    Train an object detection model on your LR data (YOLO format). Run from terminal, e.g.:
    ```bash
    yolo task=detect mode=train model=yolov8m.pt data=path/to/your/data.yaml epochs=500 batch=4 imgsz=256
    ```
+   (See also `Step2 - trainyolov8.py` for reference.)
 
 3. **Step 3 – Crop regions**  
-   Use the Step3 notebook to crop images and masks according to detection results (or ground-truth boxes).
+   Run `Step3 - crop the images and mask based on label.py` (or the brain variant) to crop images and masks according to detection results or ground-truth boxes.
 
 4. **Step 4.5 – Pad to square (optional)**  
-   If your super-resolution stage expects square inputs, use the Step4.5 notebook.
+   If your super-resolution stage expects square inputs, run `Step4.5-pad to square.py`.
 
 5. **Step 5 – Super-resolution**  
    Train/test Meta-SR (or other models in `metasr/`) on the cropped regions. Example:
